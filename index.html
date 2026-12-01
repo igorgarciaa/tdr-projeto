@@ -51,23 +51,38 @@
 </h1></div>
 <!-- badges: start -->
 
-<!-- badges: end -->
-<p>The goal of ubs is to …</p>
+<p>O <strong>ubs</strong> lê, arruma, resume e visualiza o número mensal de consultas realizadas nas unidades básicas de saúde de um município entre 2023 e 2025. Os dados são <strong>simulados</strong>, sorteados a partir do login <code>igorgarciaa</code> na disciplina Tecnologia de Dados (UFPR). Os arquivos brutos estão em <code>inst/extdata/</code> e a tabela arrumada no conjunto <code>consultas</code>.</p>
 <div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+<h2 id="instalação">Instalação<a class="anchor" aria-label="anchor" href="#instala%C3%A7%C3%A3o"></a>
 </h2>
-<p>You can install the development version of ubs from <a href="https://github.com/" class="external-link">GitHub</a> with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"igorgarciaa/tdr-projeto"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+<h2 id="exemplo">Exemplo<a class="anchor" aria-label="anchor" href="#exemplo"></a>
 </h2>
-<p>This is a basic example which shows you how to solve a common problem:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://igorgarciaa.github.io/tdr-projeto/">ubs</a></span><span class="op">)</span></span>
-<span><span class="co">## basic example code</span></span></code></pre></div>
+<span><span class="va">consultas</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">consultas</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/resumos.html">resumo_distrito</a></span><span class="op">(</span><span class="va">consultas</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">consultas</span><span class="op">)</span></span></code></pre></div>
+<p>A análise completa está na <a href="https://igorgarciaa.github.io/tdr-projeto/articles/ubs.html">vinheta</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="verificação">Verificação<a class="anchor" aria-label="anchor" href="#verifica%C3%A7%C3%A3o"></a>
+</h2>
+<ul>
+<li>
+<code>R CMD check</code> (<code>devtools::check()</code>): 0 erros, 0 avisos, 0 notas.</li>
+<li>Cobertura dos testes (<code>covr::package_coverage()</code>): 100%.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="uso-de-llms">Uso de LLMs<a class="anchor" aria-label="anchor" href="#uso-de-llms"></a>
+</h2>
+<p>Declaração exigida pelo plano de ensino. Usei Claude, Opus 5.5 no modo alto, para partes: por exemplo, montar um roteiro das etapas e rascunhos de funções e testes. Conferi o resultado como: rodando os testes, comparando a arrumação com o LEIA-ME.txt, rodando devtools::check() e lendo cada função antes do commit.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
