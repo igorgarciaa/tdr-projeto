@@ -1,0 +1,84 @@
+---
+title: "Consultas nas unidades básicas de saúde"
+vignette: >
+  %\VignetteIndexEntry{Consultas nas unidades básicas de saúde}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(ubs)
+num <- function(x, d = 1) {
+  format(round(x, d), nsmall = d, big.mark = ".", decimal.mark = ",")
+}
+cad <- ler_cadastro()
+conf <- summary(consultas)
+sem_medicao <- setdiff(cad$codigo, unique(consultas$codigo))
+nome_sem <- cad$nome[cad$codigo == sem_medicao]
+meses <- resumo_mes(consultas)
+mes_max <- as.character(meses$mes[which.max(meses$media_relativa)])
+mes_min <- as.character(meses$mes[which.min(meses$media_relativa)])
+anos <- resumo_ano(consultas)
+m23 <- anos$media_relativa[anos$ano == 2023]
+m25 <- anos$media_relativa[anos$ano == 2025]
+var_pct <- 100 * (m25 / m23 - 1)
+dist <- resumo_distrito(consultas)
+dist_max <- dist$distrito[which.max(dist$media_relativa)]
+dist_min <- dist$distrito[which.min(dist$media_relativa)]
+```
+
+## Dados
+
+Os dados são **simulados**, sorteados para o login `igorgarciaa`, e
+descrevem as consultas realizadas por mês nas unidades básicas de saúde
+de um município entre 2023 e 2025. O cadastro tem `{r} nrow(cad)`
+unidades; a `{r} sem_medicao` (`{r} nome_sem`) não tem medição e fica
+fora da tabela arrumada. A medida relativa é o número de consultas por
+equipe de saúde da família.
+
+A conferência por ano reproduz os números do `LEIA-ME.txt`:
+
+```{r}
+conf
+```
+
+Os `{r} sum(conf$sem_registro)` meses sem registro são tratados como
+ausentes, e não como zero: ficam fora das médias e das somas.
+
+## Sazonalidade
+
+```{r}
+#| fig-cap: "Média mensal de consultas por equipe, uma linha por ano."
+plot(consultas)
+```
+
+O mês de maior média de consultas por equipe é `{r} mes_max`
+(`{r} num(max(meses$media_relativa))`), e o de menor é `{r} mes_min`
+(`{r} num(min(meses$media_relativa))`).
+
+## Variação entre 2023 e 2025
+
+```{r}
+anos
+```
+
+A média de consultas por equipe passou de `{r} num(m23)` em 2023 para
+`{r} num(m25)` em 2025, uma variação de `{r} num(var_pct)`%. Usamos a
+média, e não o total, porque o total depende do número de meses com
+registro em cada ano.
+
+## Distritos
+
+```{r}
+dist
+```
+
+O distrito de maior média é o `{r} dist_max`
+(`{r} num(max(dist$media_relativa))` consultas por equipe) e o de menor
+é o `{r} dist_min` (`{r} num(min(dist$media_relativa))`).
