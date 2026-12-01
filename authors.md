@@ -7,7 +7,7 @@
 ## Citação
 
 Fonte:
-[`DESCRIPTION`](https://github.com/igorgarciaa/tdr-projeto/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/igorgarciaa/tdr-projeto/blob/v0.1.0/DESCRIPTION)
 
 Garcia I (2026). *ubs: Consultas nas Unidades Basicas de Saude de um
 Municipio*. R package version 0.1.0,
