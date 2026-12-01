@@ -14,6 +14,10 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
     dplyr,
+    graphics,
     readr,
     rlang,
     tidyr
+Depends: 
+    R (>= 3.5)
+LazyData: true

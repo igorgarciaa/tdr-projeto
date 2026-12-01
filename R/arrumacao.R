@@ -35,5 +35,5 @@ arrumar <- function(cadastro = ler_cadastro(),
                  class = "ubs_erro_juncao")
   }
   tab <- dplyr::mutate(tab, relativa = .data$valor / .data$equipes)
-  tab   # na Etapa 3: nova_tab_ubs(tab)
+  nova_tab_ubs(tab)
 }
