@@ -8,6 +8,15 @@
 \description{
 Funcoes para ler, arrumar, resumir e visualizar o numero mensal de consultas realizadas nas unidades basicas de saude de um municipio entre 2023 e 2025. Os dados sao simulados, sorteados a partir do login do GitHub do autor na disciplina Tecnologia de Dados (UFPR).
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://igorgarciaa.github.io/tdr-projeto/}
+  \item \url{https://github.com/igorgarciaa/tdr-projeto}
+  \item Report bugs at \url{https://github.com/igorgarciaa/tdr-projeto/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Igor Garcia \email{igor.garcia@ufpr.br}
 

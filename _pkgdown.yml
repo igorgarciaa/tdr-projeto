@@ -1,0 +1,23 @@
+url: https://igorgarciaa.github.io/tdr-projeto/
+template:
+  bootstrap: 5
+lang: pt
+
+reference:
+  - title: Leitura dos dados
+    contents:
+      - caminho_dados
+      - ler_cadastro
+      - ler_anual
+  - title: Arrumação e classe
+    contents:
+      - arrumar
+      - print.tab_ubs
+      - summary.tab_ubs
+      - plot.tab_ubs
+  - title: Resumos
+    contents:
+      - resumos
+  - title: Dados
+    contents:
+      - consultas
