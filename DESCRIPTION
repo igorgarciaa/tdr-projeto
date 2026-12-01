@@ -1,0 +1,14 @@
+Package: ubs
+Title: Consultas nas Unidades Basicas de Saude de um Municipio
+Version: 0.0.0.9000
+Authors@R: 
+    person("Igor", "Garcia", , "igor.garcia@ufpr.br", role = c("aut", "cre"))
+Description: Funcoes para ler, arrumar, resumir e visualizar o numero
+    mensal de consultas realizadas nas unidades basicas de saude de um
+    municipio entre 2023 e 2025. Os dados sao simulados, sorteados a
+    partir do login do GitHub do autor na disciplina Tecnologia de Dados
+    (UFPR).
+License: GPL (>= 3)
+Config/roxygen2/version: 8.1.0
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
